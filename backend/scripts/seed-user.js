@@ -6,10 +6,10 @@ const bcrypt = require('bcrypt');
 const pool = require('../src/config/db.js');
 
 // change before running if you want different credentials
-const username = 'staff';
-const plainPassword = 'speccredit2026';
+const username = '';
+const plainPassword = '';
 
-const role = 'staff';
+const role = '';
 
 async function seedUser() {
   try {

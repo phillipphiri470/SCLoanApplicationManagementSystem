@@ -1,0 +1,16 @@
+:root {
+  --color-primary: #2B3F92;      /* navy - headers, primary buttons, nav */
+  --color-accent: #4F81BD;       /* medium blue - links, active states, secondary accents */
+  --color-neutral: #BCB9B8;      /* gray - borders, disabled states, secondary text */
+  --color-bg: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-text-muted: #6B6B6B;
+  --color-status-pending: #E0A315;
+  --color-status-approved: #1E8E5A;
+  --color-status-rejected: #C0392B;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
