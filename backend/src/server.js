@@ -5,6 +5,11 @@ const app = require('./app');
 const PORT = process.env.PORT || 5000;
 
 async function start() {
+  if (!process.env.JWT_SECRET) {
+    console.error('JWT_SECRET is not set');
+    process.exit(1);
+  }
+
   try {
     await pool.query('SELECT 1');
     console.log('Database connected');
