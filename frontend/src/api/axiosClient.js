@@ -2,6 +2,8 @@ import axios from 'axios';
 
 const axiosClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
+  // Without a limit, a hung server would leave pages loading forever.
+  timeout: 20000,
 });
 
 let authToken = null;
