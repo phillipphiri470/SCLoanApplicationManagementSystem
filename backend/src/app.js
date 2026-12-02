@@ -7,8 +7,15 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
-// `false` disables CORS when FRONTEND_ORIGIN is unset; undefined would allow every origin.
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN || false }));
+// Comma-separated allow-list, e.g. "https://app.vercel.app,http://localhost:5173".
+// Browsers send origins without a trailing slash, so strip any that were pasted in.
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+// `false` disables CORS when FRONTEND_ORIGIN is unset; never fall back to "*".
+app.use(cors({ origin: allowedOrigins.length > 0 ? allowedOrigins : false }));
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
