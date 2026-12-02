@@ -89,8 +89,7 @@ Check the connection and create the first staff login:
 ```bash
 cd backend
 node scripts/test-connection.js
-# Set username, plainPassword and role (e.g. 'staff') in scripts/seed-user.js,
-# run it, then clear the values again so they are never committed.
+
 node scripts/seed-user.js
 ```
 
