@@ -3,7 +3,12 @@ const { today } = require('../utils/localDate');
 const LOAN_PRODUCTS = ['Civil Servant', 'SME', 'Nkwazi'];
 const STATUSES = ['Pending', 'Approved', 'Rejected'];
 const MAX_LOAN_AMOUNT = 9999999999.99; // NUMERIC(12,2)
-const NRC_PATTERN = /^\d+(?:[/-]\d+)+$/; // e.g. 123456/78/9 or 123456-78-9
+const NRC_PATTERN = /^\d{6}\/\d{2}\/\d$/; // Zambian NRC, e.g. 123456/78/9
+// Keep in sync with BRANCH_GROUPS in frontend/src/utils/applicationRules.js.
+const BRANCHES = [
+  'Woodlands', 'Avondale', 'East Park', 'Chalala', // Lusaka
+  'Ndola', 'Kitwe', 'Kabwe', 'Choma', 'Mazabuka',
+];
 
 // Each rule takes the raw value and returns { value } or { reason }.
 
@@ -30,11 +35,12 @@ function oneOf(raw, allowed) {
 }
 
 function nrcNumber(raw) {
-  const result = text(raw, { max: 30 });
-  if (result.reason) return result;
-  if (!NRC_PATTERN.test(result.value)) {
-    return { reason: 'must be digits separated by slashes or hyphens, e.g. 123456/78/9' };
+  const result = text(raw, { max: 11 });
+  if (result.reason && result.reason.startsWith('must be at most')) {
+    return { reason: 'must be in the format 123456/78/9' };
   }
+  if (result.reason) return result;
+  if (!NRC_PATTERN.test(result.value)) return { reason: 'must be in the format 123456/78/9' };
   return result;
 }
 
@@ -92,7 +98,7 @@ function validateBody(body, status) {
     nrc_number: nrcNumber(body.nrc_number),
     loan_product: oneOf(body.loan_product, LOAN_PRODUCTS),
     loan_amount: loanAmount(body.loan_amount),
-    branch: text(body.branch, { max: 100 }),
+    branch: oneOf(typeof body.branch === 'string' ? body.branch.trim() : body.branch, BRANCHES),
     application_date: applicationDate(body.application_date),
     status: oneOf(status, STATUSES),
   });

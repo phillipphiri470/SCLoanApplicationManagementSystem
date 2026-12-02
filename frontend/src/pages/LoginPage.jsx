@@ -36,7 +36,7 @@ export default function LoginPage() {
     <main className="login-page">
       <form className="login-card" onSubmit={handleSubmit}>
         <img className="login-logo" src={logo} alt="Spectrum Credit Ltd: There when you need us" />
-        <h1>LOAN APPLICATION SYSTEM</h1>
+        <h1>OPERATIONS DASHBOARD</h1>
 
         <label htmlFor="username">Username</label>
         <input
