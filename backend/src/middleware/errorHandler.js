@@ -2,8 +2,9 @@
 function errorHandler(err, req, res, next) {
   if (res.headersSent) return next(err);
 
-  // Client errors raised by Express itself, such as malformed JSON.
-  if (err.expose && err.status >= 400 && err.status < 500) {
+  // Client errors raised by Express itself: malformed JSON (expose) or URL encoding (URIError).
+  const isClientError = err.expose || err instanceof URIError;
+  if (isClientError && err.status >= 400 && err.status < 500) {
     return res.status(err.status).json({ error: 'Invalid request' });
   }
 
