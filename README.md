@@ -6,10 +6,10 @@ A web dashboard for Spectrum Credit staff to manage loan applications. After sig
 
 | Item | Value |
 | --- | --- |
-| Live application URL | `<add Vercel URL here>` |
-| Backend API URL | `<add Railway URL here>` |
-| Source code repository | `<add GitHub repository URL here>` |
-| Database technology & hosting | PostgreSQL, hosted on Supabase `<confirm project region>` |
+| Live application URL | https://sc-loan-application-management-syst.vercel.app |
+| Backend API URL | https://scloanapplicationmanagementsystem-production.up.railway.app |
+| Source code repository | https://github.com/phillipphiri470/SCLoanApplicationManagementSystem |
+| Database technology & hosting | PostgreSQL, hosted on Supabase (AWS eu-west-1, Ireland) |
 
 ## Tech stack
 
@@ -31,7 +31,7 @@ frontend/    React + Vite single-page app
 Prerequisites: Node.js 20.19+ (or 22.12+), npm, and a Supabase project (see [Database setup](#database-setup)).
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/phillipphiri470/SCLoanApplicationManagementSystem.git
 cd SCLoanApplicationManagementSystem
 
 # Backend
@@ -58,7 +58,7 @@ Never commit `.env` files. Only the `.env.example` templates are tracked.
 | `DATABASE_URL` | Supabase Postgres connection string (use the connection **pooler** string) |
 | `JWT_SECRET` | Long random string used to sign login tokens |
 | `PORT` | Port the API listens on. Railway sets this automatically. Locally, it defaults to 5000 if left empty. |
-| `FRONTEND_ORIGIN` | The frontend origin(s) allowed by CORS. Separate several origins with commas, and leave off the trailing slash. |
+| `FRONTEND_ORIGIN` | The one frontend origin allowed by CORS (a single URL, no trailing slash) |
 
 **Frontend (`frontend/.env`)**
 
@@ -75,7 +75,7 @@ The schema is in `backend/migrations/`. Apply the files in numeric order to a ne
 1. Create a project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor → New query**. Paste the contents of `backend/migrations/001_init.sql` and run it.
 3. Do the same for `backend/migrations/002_application_ref_counters.sql`.
-4. Open **Connect** (or **Project Settings → Database**) and copy the **connection pooler** URI. Replace the password placeholder with your database password and use the result as `DATABASE_URL`. Use the pooler rather than the direct connection, because the direct host is IPv6-only and Railway cannot reach it.
+4. Click **Connect**, open the **Connection String** tab, set **Method** to **Session pooler**, and copy the URI (its host ends in `pooler.supabase.com`). Replace the password placeholder with your database password and use the result as `DATABASE_URL`. Use the pooler rather than the direct connection, because the direct host is IPv6-only and Railway cannot reach it.
 
 You can apply the migrations with `psql` instead:
 
@@ -89,7 +89,8 @@ Check the connection and create the first staff login:
 ```bash
 cd backend
 node scripts/test-connection.js
-
+# Set username, plainPassword and role (e.g. 'staff') in scripts/seed-user.js,
+# run it, then clear the values again so they are never committed.
 node scripts/seed-user.js
 ```
 
@@ -101,7 +102,7 @@ Deploy in this order: database, backend, frontend. Then go back and set the back
 
 1. In Railway, choose **New Project → Deploy from GitHub repo** and select this repository.
 2. In the service's **Settings**, set **Root Directory** to `backend`. Railway detects Node, runs `npm install`, and then runs `npm start` (`node src/server.js`).
-3. In the service's **Variables** tab, add `DATABASE_URL`, `JWT_SECRET` and `FRONTEND_ORIGIN`. Do not set `PORT`: Railway provides it, and the server reads `process.env.PORT`.
+3. In the service's **Variables** tab, add `DATABASE_URL` and `JWT_SECRET`, then click **Deploy** to apply them. `FRONTEND_ORIGIN` is added once the frontend is live. Do not set `PORT`: Railway provides it, and the server reads `process.env.PORT`.
 4. Under **Settings → Networking**, click **Generate Domain**. This public URL is the backend URL.
 
 ### Frontend → Vercel
@@ -113,7 +114,7 @@ Deploy in this order: database, backend, frontend. Then go back and set the back
 
 ### Connect the two
 
-Copy the Vercel production URL into Railway's `FRONTEND_ORIGIN` variable, without a trailing slash. Railway redeploys automatically. Then sign in on the live site to confirm that the frontend can reach the API.
+Copy the Vercel production URL into Railway's `FRONTEND_ORIGIN` variable, without a trailing slash, then click **Deploy** to apply the change. Then sign in on the live site to confirm that the frontend can reach the API.
 
 ## Git workflow
 
@@ -121,7 +122,7 @@ Each piece of work was built on its own feature branch (`feature/project-scaffol
 
 ### Commit milestones
 
-Commit messages follow a Conventional Commits style: `type(scope): summary`, where the type is `feat`, `fix`, `chore`, `docs` or `refactor`. The project history maps to these milestones:
+Commit messages follow a Conventional Commits style. The project history maps to these milestones:
 
 | Milestone | Branch / PR |
 | --- | --- |
