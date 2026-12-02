@@ -15,7 +15,7 @@ A web dashboard for Spectrum Credit staff to manage loan applications. After sig
 
 | Layer | Technology | Hosting |
 | --- | --- | --- |
-| Backend | Node.js, Express 5, `pg`, JWT (`jsonwebtoken`), `bcrypt` | Railway |
+| Backend | Node.js, Express 5 | Railway |
 | Frontend | React 19, Vite, React Router, Axios | Vercel |
 | Database | PostgreSQL | Supabase |
 
@@ -49,7 +49,6 @@ npm run dev               # serves on port 5173
 
 ### Environment variables
 
-Never commit `.env` files. Only the `.env.example` templates are tracked.
 
 **Backend (`backend/.env`)**
 
@@ -118,17 +117,6 @@ Copy the Vercel production URL into Railway's `FRONTEND_ORIGIN` variable, withou
 
 ## Git workflow
 
-Each piece of work was built on its own feature branch (`feature/project-scaffold`, `feature/authentication`, `feature/loan`, `checkout/dashboard-ui`, `deployment-prep`). Each branch was merged into `main` through a GitHub pull request, so `main` only contains reviewed, working milestones.
+Each piece of work was built on its own feature branch (`feature/project-scaffold`, `feature/authentication`, `feature/loan`, `checkout/dashboard-ui`, `deployment-prep`,`fix-branch`). Each branch was merged into `main` through a GitHub pull request, so `main` only contains reviewed, working milestones.
 
-### Commit milestones
 
-Commit messages follow a Conventional Commits style. The project history maps to these milestones:
-
-| Milestone | Branch / PR |
-| --- | --- |
-| `scaffold: project setup and database schema` | `feature/project-scaffold` (#1) |
-| `chore(db): configure Supabase pooled connection and seed script` | `feature/project-scaffold` (#1) |
-| `feat: authentication and login page` | `feature/authentication` (#2) |
-| `feat: loan application CRUD API` | `feature/loan` (#3) |
-| `feat: dashboard and application management UI` | `checkout/dashboard-ui` (#4) |
-| `chore: deployment config and docs` | `deployment-prep` |
