@@ -7,8 +7,7 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
-// Comma-separated allow-list, e.g. "https://app.vercel.app,http://localhost:5173".
-// Browsers send origins without a trailing slash, so strip any that were pasted in.
+
 const allowedOrigins = (process.env.FRONTEND_ORIGIN || '')
   .split(',')
   .map((origin) => origin.trim().replace(/\/+$/, ''))
@@ -21,6 +20,11 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 // Guarded at the mount point so no application route can be added without authentication.
 app.use('/api/applications', authMiddleware, applicationRoutes);
+
+// Any request no route matched: answer in JSON like every other error, not Express's HTML page.
+app.use((req, res) => {
+  res.status(404).json({ error: 'Route not found' });
+});
 
 app.use(errorHandler);
 
